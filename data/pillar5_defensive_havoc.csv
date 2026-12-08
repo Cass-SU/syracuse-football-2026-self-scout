@@ -1,0 +1,25 @@
+wk,pos_team,play_type_clean,plays_faced,epa_allowed_play,sr_allowed,havoc_rate,explosive_rate_allowed
+1,New Hampshire,Pass,31,0.049,0.194,0.581,0.097
+1,New Hampshire,Rush,27,0.154,0.333,0.222,0.074
+2,California,Pass,35,-0.21,0.343,0.486,0.086
+2,California,Rush,25,-0.103,0.36,0.32,0.04
+3,Pittsburgh,Pass,25,-0.432,0.32,0.64,0.04
+3,Pittsburgh,Rush,35,0.25,0.571,0.171,0.086
+5,UConn,Pass,44,-0.112,0.409,0.568,0.071
+5,UConn,Rush,31,0.571,0.452,0.161,0.226
+6,Virginia,Pass,21,0.008,0.429,0.571,0.095
+6,Virginia,Rush,34,0.145,0.5,0.235,0.147
+7,Louisville,Pass,29,0.293,0.483,0.517,0.138
+7,Louisville,Rush,31,0.075,0.387,0.419,0.032
+8,North Carolina,Pass,46,-0.083,0.5,0.413,0
+8,North Carolina,Rush,23,0.086,0.391,0.13,0.048
+9,SMU,Pass,41,0.274,0.463,0.341,0.098
+9,SMU,Rush,27,-0.077,0.519,0.185,0.037
+10,Clemson,Pass,32,-0.251,0.281,0.469,0.094
+10,Clemson,Rush,31,-0.052,0.29,0.194,0.097
+11,NC State,Pass,29,-0.043,0.414,0.552,0.103
+11,NC State,Rush,33,0.137,0.424,0.242,0.091
+12,Boston College,Pass,26,-0.257,0.269,0.5,0.038
+12,Boston College,Rush,34,0.108,0.412,0.265,0.118
+13,Notre Dame,Pass,27,0.435,0.593,0.37,0.111
+13,Notre Dame,Rush,32,0.354,0.469,0.156,0.156

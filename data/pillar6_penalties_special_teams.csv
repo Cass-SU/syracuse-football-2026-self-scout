@@ -1,0 +1,94 @@
+wk,unit,category,plays,net_epa,epa_per_play
+1,Opponent,Field Goals & PATs,2,0.64,0.322
+1,Opponent,Kickoffs,9,0.22,0.024
+1,Opponent,Penalties,11,2.62,0.327
+1,Opponent,Punting,1,-2.46,-2.459
+1,Syracuse,Field Goals & PATs,1,0.63,0.633
+1,Syracuse,Kickoffs,3,1.46,0.487
+1,Syracuse,Penalties,10,0.31,0.031
+1,Syracuse,Punting,2,-0.01,-0.004
+2,Opponent,Field Goals & PATs,1,-2.54,-2.545
+2,Opponent,Kickoffs,5,1.05,0.21
+2,Opponent,Penalties,12,-1.44,-0.161
+2,Opponent,Punting,3,-2.08,-0.694
+2,Syracuse,Field Goals & PATs,4,-4.18,-1.045
+2,Syracuse,Kickoffs,4,0.69,0.173
+2,Syracuse,Penalties,15,4.16,0.297
+2,Syracuse,Punting,2,0.07,0.034
+3,Opponent,Field Goals & PATs,2,2.03,1.016
+3,Opponent,Kickoffs,3,-0.88,-0.294
+3,Opponent,Penalties,8,7.21,0.902
+3,Opponent,Punting,2,-0,-0.002
+3,Syracuse,Field Goals & PATs,3,-2.28,-0.761
+3,Syracuse,Kickoffs,5,-1.61,-0.321
+3,Syracuse,Penalties,11,8.21,0.747
+3,Syracuse,Punting,3,0.18,0.059
+5,Opponent,Field Goals & PATs,1,-2.44,-2.442
+5,Opponent,Kickoffs,5,5.02,1.004
+5,Opponent,Penalties,18,6.42,0.428
+5,Opponent,Punting,1,0.25,0.254
+5,Syracuse,Field Goals & PATs,2,-4.62,-2.311
+5,Syracuse,Kickoffs,6,0.19,0.032
+5,Syracuse,Penalties,7,3.04,0.761
+5,Syracuse,Punting,1,-2.87,-2.869
+6,Opponent,Kickoffs,5,2.28,0.457
+6,Opponent,Penalties,7,8.88,1.269
+6,Opponent,Punting,3,0.01,0.002
+6,Syracuse,Field Goals & PATs,3,-9.96,-3.321
+6,Syracuse,Kickoffs,4,7.15,1.788
+6,Syracuse,Penalties,9,1.78,0.198
+6,Syracuse,Punting,2,-1.08,-0.539
+7,Opponent,Kickoffs,4,-0.83,-0.208
+7,Opponent,Penalties,8,-1.72,-0.245
+7,Opponent,Punting,4,0.69,0.171
+7,Syracuse,Field Goals & PATs,2,0.69,0.347
+7,Syracuse,Kickoffs,5,-0,-0
+7,Syracuse,Penalties,13,5.92,0.493
+7,Syracuse,Punting,3,-1.45,-0.482
+8,Opponent,Field Goals & PATs,3,1.68,0.561
+8,Opponent,Kickoffs,4,2.67,0.668
+8,Opponent,Penalties,4,-0.03,-0.011
+8,Opponent,Punting,1,-1.93,-1.925
+8,Syracuse,Field Goals & PATs,1,0.5,0.504
+8,Syracuse,Kickoffs,5,1.84,0.368
+8,Syracuse,Penalties,8,1.15,0.165
+8,Syracuse,Punting,1,-0.04,-0.044
+9,Opponent,Field Goals & PATs,1,1.66,1.659
+9,Opponent,Kickoffs,8,1.04,0.13
+9,Opponent,Penalties,10,3.15,0.35
+9,Opponent,Punting,3,0.97,0.322
+9,Syracuse,Field Goals & PATs,3,1.29,0.429
+9,Syracuse,Kickoffs,5,-0.26,-0.052
+9,Syracuse,Penalties,6,2.52,0.63
+9,Syracuse,Punting,2,3.36,1.68
+10,Opponent,Field Goals & PATs,5,4.17,0.833
+10,Opponent,Kickoffs,4,-0.43,-0.108
+10,Opponent,Penalties,7,1.45,0.206
+10,Opponent,Punting,3,-1.6,-0.533
+10,Syracuse,Field Goals & PATs,3,-0.86,-0.288
+10,Syracuse,Kickoffs,5,-0.58,-0.117
+10,Syracuse,Penalties,4,4.74,1.185
+10,Syracuse,Punting,5,-3.11,-0.623
+11,Opponent,Field Goals & PATs,1,0.19,0.186
+11,Opponent,Kickoffs,7,-0.69,-0.098
+11,Opponent,Penalties,8,3.06,0.437
+11,Opponent,Punting,3,1.12,0.375
+11,Syracuse,Field Goals & PATs,2,1.53,0.765
+11,Syracuse,Kickoffs,6,-1.61,-0.268
+11,Syracuse,Penalties,5,0.56,0.14
+11,Syracuse,Punting,5,-0.42,-0.084
+12,Opponent,Field Goals & PATs,2,2.63,1.316
+12,Opponent,Kickoffs,5,2.82,0.565
+12,Opponent,Penalties,11,9.61,0.961
+12,Opponent,Punting,1,-1.44,-1.442
+12,Syracuse,Field Goals & PATs,4,-0.3,-0.075
+12,Syracuse,Kickoffs,5,0.66,0.132
+12,Syracuse,Penalties,12,-1.76,-0.146
+12,Syracuse,Punting,3,-2.7,-0.901
+13,Opponent,Field Goals & PATs,1,0.38,0.376
+13,Opponent,Kickoffs,4,-12.05,-3.011
+13,Opponent,Penalties,5,0.91,0.182
+13,Syracuse,Field Goals & PATs,1,0.69,0.695
+13,Syracuse,Kickoffs,9,-2.28,-0.254
+13,Syracuse,Penalties,3,2.72,0.906
+13,Syracuse,Punting,1,5.31,5.314

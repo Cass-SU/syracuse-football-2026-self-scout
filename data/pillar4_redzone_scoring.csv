@@ -1,0 +1,160 @@
+wk,unit,field_zone,play_type_clean,plays,total_epa,epa_per_play,success_rate,touchdowns,turnovers
+1,Defense,Fringe / Scoring Opp (21-40),Pass,3,-3.05,-1.017,0,0,0
+1,Defense,Fringe / Scoring Opp (21-40),Rush,2,-1.99,-0.995,0,0,0
+1,Offense,Fringe / Scoring Opp (21-40),Pass,10,9.01,0.901,0.7,1,0
+1,Offense,Fringe / Scoring Opp (21-40),Rush,8,2.55,0.319,0.5,0,0
+1,Offense,Goal-to-Go (1-5),Pass,1,-0.72,-0.72,0,0,1
+1,Offense,Goal-to-Go (1-5),Rush,8,-1.25,-0.156,0.375,3,0
+1,Offense,High Red Zone (11-20),Pass,6,3.36,0.56,0.5,2,0
+1,Offense,High Red Zone (11-20),Rush,5,2.53,0.505,0.6,1,0
+1,Offense,Low Red Zone (6-10),Pass,3,-1.27,-0.422,0.333,1,0
+1,Offense,Low Red Zone (6-10),Rush,2,2.96,1.482,1,0,0
+2,Defense,Fringe / Scoring Opp (21-40),Pass,6,-3.92,-0.653,0.167,0,0
+2,Defense,Fringe / Scoring Opp (21-40),Rush,5,-3.44,-0.688,0.4,0,0
+2,Defense,Goal-to-Go (1-5),Pass,1,1.17,1.169,1,1,0
+2,Defense,Goal-to-Go (1-5),Rush,2,1.34,0.671,0.5,0,0
+2,Defense,High Red Zone (11-20),Pass,2,3.35,1.677,1,1,0
+2,Defense,High Red Zone (11-20),Rush,1,-0.8,-0.796,0,0,0
+2,Offense,Fringe / Scoring Opp (21-40),Pass,13,-7.68,-0.591,0.231,1,1
+2,Offense,Fringe / Scoring Opp (21-40),Rush,4,-1.58,-0.396,0.25,0,0
+2,Offense,Goal-to-Go (1-5),Pass,3,5.31,1.769,0.667,1,0
+2,Offense,Goal-to-Go (1-5),Rush,1,0.59,0.588,1,1,0
+2,Offense,High Red Zone (11-20),Pass,4,-4.37,-1.092,0,0,0
+2,Offense,High Red Zone (11-20),Rush,2,-1.04,-0.521,0,0,0
+2,Offense,Low Red Zone (6-10),Pass,2,-1.85,-0.924,0,0,0
+2,Offense,Low Red Zone (6-10),Rush,1,-0.76,-0.763,0,0,0
+3,Defense,Fringe / Scoring Opp (21-40),Pass,6,-6.3,-1.05,0.167,0,0
+3,Defense,Fringe / Scoring Opp (21-40),Rush,10,3.37,0.337,0.6,1,0
+3,Defense,Goal-to-Go (1-5),Rush,2,0.58,0.29,0.5,1,0
+3,Defense,High Red Zone (11-20),Pass,5,-1.31,-0.262,0.4,0,0
+3,Defense,High Red Zone (11-20),Rush,3,-3.38,-1.128,0,0,0
+3,Defense,Low Red Zone (6-10),Rush,1,1.91,1.912,1,1,0
+3,Offense,Fringe / Scoring Opp (21-40),Pass,8,-10.09,-1.261,0.25,0,2
+3,Offense,Fringe / Scoring Opp (21-40),Rush,7,1.08,0.155,0.571,0,0
+3,Offense,Goal-to-Go (1-5),Pass,3,-0.83,-0.275,0,1,0
+3,Offense,Goal-to-Go (1-5),Rush,4,-0.66,-0.165,0.25,1,0
+3,Offense,High Red Zone (11-20),Pass,4,-3.73,-0.932,0,0,0
+3,Offense,High Red Zone (11-20),Rush,2,-0.77,-0.386,0,0,0
+3,Offense,Low Red Zone (6-10),Pass,1,-1.53,-1.532,0,0,0
+3,Offense,Low Red Zone (6-10),Rush,1,-0.9,-0.896,0,0,0
+5,Defense,Fringe / Scoring Opp (21-40),Pass,17,-7.01,-0.468,0.353,1,2
+5,Defense,Fringe / Scoring Opp (21-40),Rush,6,1.16,0.193,0.167,0,0
+5,Defense,Goal-to-Go (1-5),Rush,1,2.56,2.557,1,1,0
+5,Defense,High Red Zone (11-20),Pass,3,-12.17,-4.058,0,0,1
+5,Defense,High Red Zone (11-20),Rush,5,-1.66,-0.333,0.4,0,0
+5,Defense,Low Red Zone (6-10),Pass,4,1.17,0.293,0.5,2,0
+5,Defense,Low Red Zone (6-10),Rush,2,2.25,1.125,0.5,1,0
+5,Offense,Fringe / Scoring Opp (21-40),Pass,12,7.9,0.658,0.5,2,0
+5,Offense,Fringe / Scoring Opp (21-40),Rush,13,0.33,0.027,0.385,0,0
+5,Offense,Goal-to-Go (1-5),Pass,1,2.36,2.359,1,1,0
+5,Offense,Goal-to-Go (1-5),Rush,1,-0.54,-0.544,0,0,0
+5,Offense,High Red Zone (11-20),Pass,3,-1.18,-1.177,0.333,1,0
+5,Offense,High Red Zone (11-20),Rush,4,1.55,0.516,1,0,0
+5,Offense,Low Red Zone (6-10),Pass,2,-10.08,-10.082,0,0,2
+5,Offense,Low Red Zone (6-10),Rush,3,1.7,0.848,0.667,1,0
+6,Defense,Fringe / Scoring Opp (21-40),Pass,2,3.16,1.578,1,1,0
+6,Defense,Fringe / Scoring Opp (21-40),Rush,4,2.09,0.522,0.75,0,0
+6,Defense,Goal-to-Go (1-5),Rush,3,3.35,1.117,0.667,2,0
+6,Defense,High Red Zone (11-20),Rush,3,0.08,0.028,0.667,1,0
+6,Defense,Low Red Zone (6-10),Rush,2,-0.03,-0.014,0.5,0,0
+6,Offense,Fringe / Scoring Opp (21-40),Pass,8,-2.37,-0.296,0.375,0,0
+6,Offense,Fringe / Scoring Opp (21-40),Rush,10,-3.46,-0.346,0.2,0,0
+6,Offense,Goal-to-Go (1-5),Pass,1,-0.6,-0.596,0,0,0
+6,Offense,Goal-to-Go (1-5),Rush,3,1.84,0.614,0.333,1,0
+6,Offense,High Red Zone (11-20),Pass,3,1.89,0.63,0.333,1,0
+6,Offense,High Red Zone (11-20),Rush,2,-0.5,-0.248,0,0,0
+7,Defense,Fringe / Scoring Opp (21-40),Pass,1,2.25,2.246,1,0,0
+7,Defense,Fringe / Scoring Opp (21-40),Rush,3,-0.73,-0.244,0.333,0,0
+7,Defense,Goal-to-Go (1-5),Rush,4,2.94,0.735,0.75,3,0
+7,Defense,High Red Zone (11-20),Pass,1,2.03,2.034,1,0,0
+7,Defense,High Red Zone (11-20),Rush,1,0.39,0.391,1,0,0
+7,Offense,Fringe / Scoring Opp (21-40),Pass,14,1.83,0.131,0.571,1,1
+7,Offense,Fringe / Scoring Opp (21-40),Rush,3,1.86,0.62,0.667,0,0
+7,Offense,Goal-to-Go (1-5),Rush,1,-1.27,-1.267,0,0,0
+7,Offense,High Red Zone (11-20),Pass,2,-1.42,-0.71,0.5,0,0
+7,Offense,High Red Zone (11-20),Rush,6,2.17,0.362,0.5,1,0
+7,Offense,Low Red Zone (6-10),Pass,2,-2.47,-1.234,0,0,0
+7,Offense,Low Red Zone (6-10),Rush,3,-1.03,-0.344,0.333,0,0
+8,Defense,Fringe / Scoring Opp (21-40),Pass,13,-1.62,-0.147,0.538,0,1
+8,Defense,Fringe / Scoring Opp (21-40),Rush,11,4.83,0.483,0.455,1,0
+8,Defense,Goal-to-Go (1-5),Pass,5,-0.94,-0.314,0.4,2,0
+8,Defense,Goal-to-Go (1-5),Rush,1,0,NA,0,0,0
+8,Defense,High Red Zone (11-20),Pass,1,-0.29,-0.291,0,0,0
+8,Defense,Low Red Zone (6-10),Pass,2,-2.2,-1.098,0,0,0
+8,Defense,Low Red Zone (6-10),Rush,1,-0.19,-0.194,0,0,0
+8,Offense,Fringe / Scoring Opp (21-40),Pass,4,3.96,1.318,0.75,0,0
+8,Offense,Fringe / Scoring Opp (21-40),Rush,4,0.37,0.122,0.5,0,0
+8,Offense,Goal-to-Go (1-5),Pass,1,0,NA,1,1,0
+8,Offense,Goal-to-Go (1-5),Rush,6,3.84,0.96,0.333,2,0
+8,Offense,High Red Zone (11-20),Pass,1,-0.5,-0.503,0,0,0
+8,Offense,High Red Zone (11-20),Rush,2,-0.89,-0.446,0,0,0
+8,Offense,Low Red Zone (6-10),Pass,1,0,NA,1,0,0
+8,Offense,Low Red Zone (6-10),Rush,1,0.08,0.081,1,0,0
+9,Defense,Fringe / Scoring Opp (21-40),Pass,1,-1.47,-1.473,0,0,0
+9,Defense,Fringe / Scoring Opp (21-40),Rush,5,2.2,0.439,0.6,0,0
+9,Defense,Goal-to-Go (1-5),Rush,2,-2.73,-1.365,0.5,0,0
+9,Defense,High Red Zone (11-20),Pass,2,3.16,1.581,0.5,1,0
+9,Defense,High Red Zone (11-20),Rush,4,0.74,0.185,0.25,1,0
+9,Defense,Low Red Zone (6-10),Pass,2,1.35,0.676,0.5,1,0
+9,Defense,Low Red Zone (6-10),Rush,1,1.1,1.102,1,0,0
+9,Offense,Fringe / Scoring Opp (21-40),Pass,6,6.61,1.102,1,0,0
+9,Offense,Fringe / Scoring Opp (21-40),Rush,8,-1.16,-0.145,0.25,1,0
+9,Offense,Goal-to-Go (1-5),Pass,3,-0.1,-0.032,0.333,1,0
+9,Offense,Goal-to-Go (1-5),Rush,3,2.5,0.832,0.333,1,0
+9,Offense,High Red Zone (11-20),Pass,2,2.95,1.473,1,0,0
+9,Offense,High Red Zone (11-20),Rush,2,2.71,1.354,1,0,0
+9,Offense,Low Red Zone (6-10),Pass,4,-3.59,-0.898,0,0,0
+9,Offense,Low Red Zone (6-10),Rush,5,-0.74,-0.148,0.4,0,0
+10,Defense,Fringe / Scoring Opp (21-40),Pass,5,-6.85,-1.37,0,0,0
+10,Defense,Fringe / Scoring Opp (21-40),Rush,5,-2.3,-0.46,0.2,0,0
+10,Defense,High Red Zone (11-20),Pass,3,-3.65,-1.218,0,0,0
+10,Defense,Low Red Zone (6-10),Pass,1,-1.32,-1.321,0,0,0
+10,Defense,Low Red Zone (6-10),Rush,1,-0.7,-0.7,0,0,0
+10,Offense,Fringe / Scoring Opp (21-40),Pass,5,2.21,0.441,0.4,1,0
+10,Offense,Fringe / Scoring Opp (21-40),Rush,5,-0.5,-0.101,0.4,0,0
+10,Offense,Goal-to-Go (1-5),Pass,2,-6.38,-3.191,0,0,1
+10,Offense,Goal-to-Go (1-5),Rush,1,-0.53,-0.531,0,0,0
+10,Offense,High Red Zone (11-20),Pass,4,-2.38,-0.595,0.25,0,0
+10,Offense,High Red Zone (11-20),Rush,4,1.5,0.375,0.5,0,0
+10,Offense,Low Red Zone (6-10),Pass,1,-1.55,-1.553,0,0,0
+11,Defense,Fringe / Scoring Opp (21-40),Pass,4,2.57,0.642,0.5,0,0
+11,Defense,Fringe / Scoring Opp (21-40),Rush,4,0.45,0.113,0.25,1,0
+11,Defense,Goal-to-Go (1-5),Rush,1,1.1,1.105,1,1,0
+11,Defense,High Red Zone (11-20),Pass,3,2.33,0.778,0.333,1,0
+11,Defense,High Red Zone (11-20),Rush,5,-2.99,-0.598,0,0,0
+11,Defense,Low Red Zone (6-10),Pass,1,-0.81,-0.813,0,0,0
+11,Defense,Low Red Zone (6-10),Rush,2,4.4,2.202,1,1,0
+11,Offense,Fringe / Scoring Opp (21-40),Pass,8,1.04,0.131,0.375,0,0
+11,Offense,Fringe / Scoring Opp (21-40),Rush,5,-0.03,-0.006,0.2,0,0
+11,Offense,Goal-to-Go (1-5),Pass,1,1.53,1.53,1,1,0
+11,Offense,Goal-to-Go (1-5),Rush,1,-0.85,-0.849,0,0,0
+11,Offense,High Red Zone (11-20),Pass,5,3.61,0.722,0.4,1,0
+11,Offense,High Red Zone (11-20),Rush,4,0.89,0.222,0.25,1,0
+12,Defense,Fringe / Scoring Opp (21-40),Pass,4,1.52,0.38,0.25,1,0
+12,Defense,Fringe / Scoring Opp (21-40),Rush,7,-4.97,-0.71,0.143,0,0
+12,Defense,High Red Zone (11-20),Pass,2,-2.5,-1.248,0,0,0
+12,Defense,High Red Zone (11-20),Rush,2,-0.89,-0.445,0,0,0
+12,Defense,Low Red Zone (6-10),Pass,1,2.1,2.101,1,1,0
+12,Defense,Low Red Zone (6-10),Rush,1,-0.66,-0.661,0,0,0
+12,Offense,Fringe / Scoring Opp (21-40),Pass,4,-1.15,-0.288,0.25,1,0
+12,Offense,Fringe / Scoring Opp (21-40),Rush,7,1.53,0.219,0.571,0,0
+12,Offense,Goal-to-Go (1-5),Pass,3,-10.39,-3.463,0,0,2
+12,Offense,Goal-to-Go (1-5),Rush,3,-3.29,-1.096,0,0,0
+12,Offense,High Red Zone (11-20),Pass,7,-8.65,-1.235,0,0,1
+12,Offense,High Red Zone (11-20),Rush,1,-0.36,-0.361,0,0,0
+12,Offense,Low Red Zone (6-10),Pass,3,-4.15,-1.382,0,0,0
+12,Offense,Low Red Zone (6-10),Rush,2,0.75,0.376,1,0,0
+13,Defense,Fringe / Scoring Opp (21-40),Pass,7,4.84,0.692,0.714,2,1
+13,Defense,Fringe / Scoring Opp (21-40),Rush,8,-2.63,-0.328,0.375,0,0
+13,Defense,Goal-to-Go (1-5),Pass,1,1.94,1.945,1,1,0
+13,Defense,Goal-to-Go (1-5),Rush,1,-0.17,-0.167,1,0,0
+13,Defense,High Red Zone (11-20),Pass,3,-3.38,-1.126,0,0,0
+13,Defense,High Red Zone (11-20),Rush,6,6.79,1.131,0.5,2,0
+13,Defense,Low Red Zone (6-10),Rush,2,1.99,0.995,0.5,1,0
+13,Offense,Fringe / Scoring Opp (21-40),Pass,5,-11.82,-2.363,0,0,3
+13,Offense,Fringe / Scoring Opp (21-40),Rush,5,-1.52,-0.303,0.4,0,0
+13,Offense,Goal-to-Go (1-5),Pass,1,-0.61,-0.606,0,0,0
+13,Offense,Goal-to-Go (1-5),Rush,3,4.39,1.464,0.667,2,0
+13,Offense,High Red Zone (11-20),Pass,2,-5.51,-2.756,0,0,1
+13,Offense,High Red Zone (11-20),Rush,5,3.5,0.7,0.4,0,0
+13,Offense,Low Red Zone (6-10),Rush,4,0.24,0.059,0.5,0,0
