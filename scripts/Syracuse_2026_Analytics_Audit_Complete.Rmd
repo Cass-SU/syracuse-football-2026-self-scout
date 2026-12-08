@@ -1,0 +1,434 @@
+---
+title: "Syracuse Orange Football 2026 Post-Season Analytics Audit"
+subtitle: "Play-by-Play Expected Points Added (EPA), Success Rate, and High-Leverage Opportunity Analysis"
+author: "Cassidy Edwards (cedwar25@syr.edu)"
+date: "December 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 10, fig.height = 5.5)
+library(cfbfastR)
+library(tidyverse)
+library(scales)
+```
+
+## 1. Data Acquisition & 6-Pillar Engineering
+
+This script acquires Syracuse's complete 2026 regular-season play-by-play dataset (12 games, 1,680 scrimmage snaps) via `cfbfastR` and structures six analytical tables covering macro efficiency, offensive personnel, situational playcalling, red-zone execution, defensive havoc, and hidden yardage.
+
+```{r acquire-and-engineer}
+dir.create("syracuse_2026_data", showWarnings = FALSE)
+
+# Pull 2026 regular-season play-by-play with EPA and Win Probability Added (WPA)
+syr_pbp <- map_dfr(1:14, function(w) {
+  tryCatch(
+    cfbd_pbp_data(year = 2026, season_type = "regular", week = w, team = "Syracuse", epa_wpa = TRUE),
+    error = function(e) NULL
+  )
+}) %>%
+  distinct(id_play, .keep_all = TRUE)
+
+syr_games <- cfbd_game_info(year = 2026, team = "Syracuse")
+
+# Pillar 1: Macro Game-by-Game Efficiency & Post-Game Win Expectancy (PGWE)
+pillar1_games <- syr_pbp %>%
+  filter(rush == 1 | pass == 1) %>%
+  mutate(
+    unit = ifelse(pos_team == "Syracuse", "Offense", "Defense"),
+    opponent = ifelse(pos_team == "Syracuse", def_pos_team, pos_team),
+    is_competitive = (wp_before >= 0.10 & wp_before <= 0.90)
+  ) %>%
+  group_by(wk, opponent, unit) %>%
+  summarise(
+    total_plays = n(),
+    epa_per_play = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    explosive_rate = round(mean(EPA > 1.8, na.rm = TRUE), 3),
+    comp_plays = sum(is_competitive, na.rm = TRUE),
+    comp_epa_play = round(mean(EPA[is_competitive], na.rm = TRUE), 3),
+    comp_sr = round(mean(success[is_competitive], na.rm = TRUE), 3),
+    .groups = "drop"
+  )
+
+# Pillar 2A: Quarterback Efficiency (including Pass Completion string match)
+pillar2_qbs <- syr_pbp %>%
+  filter(pos_team == "Syracuse", pass == 1) %>%
+  mutate(qb_clean = case_when(
+    str_detect(play_text, "Angeli|#9\\b") ~ "Steve Angeli",
+    str_detect(play_text, "Nelson|#16\\b") ~ "Malachi Nelson",
+    str_detect(play_text, "Odom|#12\\b") ~ "Amari Odom",
+    str_detect(play_text, "Lauter|#21\\b") ~ "Danny Lauter",
+    str_detect(play_text, "Belin|#17\\b") ~ "Rich Belin",
+    str_detect(play_text, "Filardi|#13\\b") ~ "Joseph Filardi",
+    str_detect(play_text, "Lott|#10\\b") ~ "Zaid Lott",
+    TRUE ~ NA_character_
+  )) %>%
+  filter(!is.na(qb_clean)) %>%
+  group_by(qb_clean) %>%
+  summarise(
+    dropbacks = n(),
+    attempts = sum(play_type != "Sack", na.rm = TRUE),
+    completions = sum(str_detect(play_type, "Pass Reception|Pass Completion|Passing Touchdown"), na.rm = TRUE),
+    comp_pct = round(completions / attempts, 3),
+    yards = sum(yards_gained, na.rm = TRUE),
+    td_passes = sum(str_detect(play_type, "Passing Touchdown"), na.rm = TRUE),
+    ints = sum(str_detect(play_type, "Interception"), na.rm = TRUE),
+    sacks = sum(play_type == "Sack", na.rm = TRUE),
+    total_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_dropback = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(dropbacks))
+
+# Pillar 2B: Receiver Efficiency
+pillar2_receivers <- syr_pbp %>%
+  filter(pos_team == "Syracuse", pass == 1, play_type != "Sack") %>%
+  mutate(wr_clean = case_when(
+    str_detect(play_text, "Hatcher|#2\\b") ~ "Umari Hatcher",
+    str_detect(play_text, "T\\.Russell|#8\\b|Tyshawn") ~ "Tyshawn Russell",
+    str_detect(play_text, "C\\.Russell|#5\\b|Calvin") ~ "Calvin Russell III",
+    str_detect(play_text, "Bacheyie|#19\\b") ~ "Daunte Bacheyie",
+    str_detect(play_text, "Ross-Simmons|#86\\b|Simmons") ~ "Justus Ross-Simmons",
+    str_detect(play_text, "D\\.Johnson|#6\\b|Darius") ~ "Darius Johnson",
+    str_detect(play_text, "J\\.Johnson|#4\\b|Ju'Juan") ~ "Ju'Juan Johnson",
+    str_detect(play_text, "Weaver|#11\\b") ~ "Cole Weaver",
+    str_detect(play_text, "Clement|#0\\b") ~ "David Clement",
+    str_detect(play_text, "Meyers|#81\\b") ~ "Noah Meyers",
+    str_detect(play_text, "Hill|#20\\b") ~ "Tylik Hill",
+    str_detect(play_text, "Miller|#22\\b") ~ "Ahmad Miller",
+    str_detect(play_text, "Williams|#7\\b") ~ "Darien Williams",
+    str_detect(play_text, "McFadden") ~ "Julian McFadden",
+    str_detect(play_text, "Merriweather|#14\\b") ~ "Zamondre Merriweather",
+    str_detect(play_text, "Moore|#17\\b") ~ "Elijah Moore",
+    str_detect(play_text, "Anderson|#23\\b") ~ "Shavane Anderson Jr.",
+    TRUE ~ NA_character_
+  )) %>%
+  filter(!is.na(wr_clean)) %>%
+  group_by(wr_clean) %>%
+  summarise(
+    targets = n(),
+    catches = sum(str_detect(play_type, "Pass Reception|Pass Completion|Passing Touchdown"), na.rm = TRUE),
+    catch_rate = round(catches / targets, 3),
+    yards = sum(yards_gained, na.rm = TRUE),
+    rec_tds = sum(str_detect(play_type, "Passing Touchdown"), na.rm = TRUE),
+    total_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_target = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    explosive_catches = sum(EPA > 2.4, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(targets))
+
+# Pillar 2C: Rusher Efficiency
+pillar2_rushers <- syr_pbp %>%
+  filter(pos_team == "Syracuse", rush == 1) %>%
+  mutate(rb_clean = case_when(
+    str_detect(play_text, "Miller|#22\\b") ~ "Ahmad Miller",
+    str_detect(play_text, "Hill|#20\\b") ~ "Tylik Hill",
+    str_detect(play_text, "Anderson|#23\\b") ~ "Shavane Anderson Jr.",
+    str_detect(play_text, "J\\.Johnson|#4\\b|Ju'Juan") ~ "Ju'Juan Johnson",
+    str_detect(play_text, "Coleman|#28\\b") ~ "Malachi Coleman",
+    str_detect(play_text, "Kerr|#3\\b") ~ "Davion Kerr",
+    str_detect(play_text, "Odom|#12\\b") ~ "Amari Odom",
+    str_detect(play_text, "Nelson|#16\\b") ~ "Malachi Nelson",
+    str_detect(play_text, "Angeli|#9\\b") ~ "Steve Angeli",
+    TRUE ~ NA_character_
+  )) %>%
+  filter(!is.na(rb_clean)) %>%
+  group_by(rb_clean) %>%
+  summarise(
+    carries = n(),
+    yards = sum(yards_gained, na.rm = TRUE),
+    ypc = round(yards / carries, 2),
+    rush_tds = sum(str_detect(play_type, "Rushing Touchdown"), na.rm = TRUE),
+    total_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_rush = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    explosive_runs = sum(EPA > 1.8, na.rm = TRUE),
+    stuffed_runs = sum(yards_gained <= 0, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(carries))
+
+# Pillar 3: Situational Playcalling & Middle 8
+pillar3_situational <- syr_pbp %>%
+  filter(pos_team == "Syracuse", rush == 1 | pass == 1) %>%
+  mutate(
+    play_type_clean = ifelse(pass == 1, "Pass", "Rush"),
+    down_group = ifelse(down %in% c(1, 2), "Early Downs (1st-2nd)", "Late Downs (3rd-4th)"),
+    distance_bucket = case_when(
+      distance <= 3 ~ "Short (1-3 yds)",
+      distance <= 7 ~ "Medium (4-7 yds)",
+      TRUE ~ "Long (8+ yds)"
+    ),
+    middle_8 = ifelse((period == 2 & clock_minutes < 4) | (period == 3 & clock_minutes >= 11),
+                      "Middle 8", "Rest of Game")
+  ) %>%
+  group_by(wk, def_pos_team, down, down_group, distance_bucket, middle_8, play_type_clean) %>%
+  summarise(
+    plays = n(),
+    total_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_play = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    .groups = "drop"
+  )
+
+# Pillar 4: Red Zone & Scoring Zones
+pillar4_redzone <- syr_pbp %>%
+  filter(rush == 1 | pass == 1, yards_to_goal <= 40) %>%
+  mutate(
+    unit = ifelse(pos_team == "Syracuse", "Offense", "Defense"),
+    field_zone = case_when(
+      yards_to_goal <= 5 ~ "Goal-to-Go (1-5)",
+      yards_to_goal <= 10 ~ "Low Red Zone (6-10)",
+      yards_to_goal <= 20 ~ "High Red Zone (11-20)",
+      TRUE ~ "Fringe / Scoring Opp (21-40)"
+    ),
+    play_type_clean = ifelse(pass == 1, "Pass", "Rush")
+  ) %>%
+  group_by(wk, unit, field_zone, play_type_clean) %>%
+  summarise(
+    plays = n(),
+    total_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_play = round(mean(EPA, na.rm = TRUE), 3),
+    success_rate = round(mean(success, na.rm = TRUE), 3),
+    touchdowns = sum(str_detect(play_type, "Touchdown"), na.rm = TRUE),
+    turnovers = sum(turnover == 1, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Pillar 5: Defensive Havoc & Pass/Rush Split
+pillar5_defense <- syr_pbp %>%
+  filter(pos_team != "Syracuse", rush == 1 | pass == 1) %>%
+  mutate(
+    play_type_clean = ifelse(pass == 1, "Pass", "Rush"),
+    rush_havoc = ifelse(rush == 1 & (yards_gained <= 0 | turnover == 1), 1, 0),
+    pass_havoc = ifelse(
+      pass == 1 & (
+        play_type %in% c("Sack", "Interception", "Fumble Recovery (Opponent)", "Pass Broken Up") |
+        turnover == 1 |
+        str_detect(tolower(play_text), "broken up|batted|blocked")
+      ), 1, 0
+    ),
+    is_havoc = pmax(rush_havoc, pass_havoc),
+    is_explosive = ifelse((pass == 1 & EPA > 2.4) | (rush == 1 & EPA > 1.8), 1, 0)
+  ) %>%
+  group_by(wk, pos_team, play_type_clean) %>%
+  summarise(
+    plays_faced = n(),
+    epa_allowed_play = round(mean(EPA, na.rm = TRUE), 3),
+    sr_allowed = round(mean(success, na.rm = TRUE), 3),
+    havoc_rate = round(mean(is_havoc, na.rm = TRUE), 3),
+    explosive_rate_allowed = round(mean(is_explosive, na.rm = TRUE), 3),
+    .groups = "drop"
+  )
+
+# Pillar 6: Hidden Yardage (Special Teams & Penalties)
+pillar6_hidden_yardage <- syr_pbp %>%
+  mutate(
+    category = case_when(
+      penalty_flag == TRUE ~ "Penalties",
+      punt == 1 ~ "Punting",
+      kickoff_play == 1 ~ "Kickoffs",
+      fg_inds == 1 | str_detect(play_type, "Extra Point") ~ "Field Goals & PATs",
+      TRUE ~ "Other"
+    ),
+    unit = ifelse(pos_team == "Syracuse", "Syracuse On Offense/Kicking", "Opponent On Offense/Kicking")
+  ) %>%
+  filter(category != "Other") %>%
+  group_by(wk, unit, category) %>%
+  summarise(
+    plays = n(),
+    net_epa = round(sum(EPA, na.rm = TRUE), 2),
+    epa_per_play = round(mean(EPA, na.rm = TRUE), 3),
+    .groups = "drop"
+  )
+
+# Export processed tables
+write_csv(syr_pbp, "syracuse_2026_data/syr_2026_full_pbp.csv")
+write_csv(syr_games, "syracuse_2026_data/pillar1_game_results_pgwe.csv")
+write_csv(pillar1_games, "syracuse_2026_data/pillar1_macro_efficiency.csv")
+write_csv(pillar2_qbs, "syracuse_2026_data/pillar2_qb_efficiency.csv")
+write_csv(pillar2_receivers, "syracuse_2026_data/pillar2_receiver_efficiency.csv")
+write_csv(pillar2_rushers, "syracuse_2026_data/pillar2_rusher_efficiency.csv")
+write_csv(pillar3_situational, "syracuse_2026_data/pillar3_playcalling_situational.csv")
+write_csv(pillar4_redzone, "syracuse_2026_data/pillar4_redzone_scoring.csv")
+write_csv(pillar5_defense, "syracuse_2026_data/pillar5_defensive_havoc.csv")
+write_csv(pillar6_hidden_yardage, "syracuse_2026_data/pillar6_penalties_special_teams.csv")
+```
+
+## 2. Pillar 1 Visualizations: Point Margin & Post-Game Win Expectancy (PGWE)
+
+```{r plot-pillar1}
+syr_navy <- "#000E54"
+syr_orange <- "#F76900"
+
+game_summary <- syr_games %>%
+  mutate(
+    syr_pts = ifelse(home_team == "Syracuse", home_points, away_points),
+    opp_pts = ifelse(home_team == "Syracuse", away_points, home_points),
+    opp_name = ifelse(home_team == "Syracuse", away_team, home_team),
+    margin = syr_pts - opp_pts,
+    pgwe = round(ifelse(home_team == "Syracuse", home_post_win_prob, away_post_win_prob) * 100, 1),
+    result = ifelse(margin > 0, "Syracuse Win (5)", "Syracuse Loss (7)"),
+    game_label = factor(paste0("W", week, " ", ifelse(home_team == "Syracuse", "vs ", "@ "), opp_name),
+                        levels = paste0("W", week, " ", ifelse(home_team == "Syracuse", "vs ", "@ "), opp_name))
+  )
+
+# Figure 1: Game-by-Game Point Differential
+ggplot(game_summary, aes(x = game_label, y = margin, fill = result)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = -8, ymax = 8, alpha = 0.15, fill = "steelblue") +
+  geom_col(width = 0.65) +
+  geom_hline(yintercept = 0, color = "gray30", linewidth = 0.8) +
+  geom_text(aes(label = ifelse(margin > 0, paste0("+", margin), as.character(margin)),
+                vjust = ifelse(margin >= 0, -0.4, 1.3)),
+            fontface = "bold", size = 3.5) +
+  scale_fill_manual(values = c("Syracuse Win (5)" = syr_orange, "Syracuse Loss (7)" = syr_navy)) +
+  scale_y_continuous(limits = c(-45, 75)) +
+  labs(
+    title = "Syracuse 2026 Point Differential by Game: Living Inside the One-Score Margin",
+    subtitle = "Shaded band indicates one-score margin (±8 pts: 8 of 12 games)",
+    x = NULL, y = "Point Margin (Syracuse - Opponent)", fill = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1), legend.position = "top")
+
+# Figure 2: Post-Game Win Expectancy (5.31 Expected Wins)
+ggplot(game_summary, aes(x = game_label, y = pgwe, fill = result)) +
+  geom_col(width = 0.65) +
+  geom_hline(yintercept = 50, linetype = "dashed", color = "firebrick", linewidth = 0.9) +
+  geom_text(aes(label = paste0(pgwe, "%\n(", ifelse(margin > 0, "W", "L"), ")")),
+            vjust = -0.25, fontface = "bold", size = 3.2) +
+  scale_fill_manual(values = c("Syracuse Win (5)" = syr_orange, "Syracuse Loss (7)" = syr_navy)) +
+  scale_y_continuous(limits = c(0, 115)) +
+  labs(
+    title = "Deserved Win % (Post-Game Win Expectancy) vs. Actual Result",
+    subtitle = paste0("Cumulative Post-Game Expected Wins = ", round(sum(game_summary$pgwe)/100, 2), " wins"),
+    x = NULL, y = "Post-Game Win Expectancy (%)", fill = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1), legend.position = "top")
+```
+
+## 3. Pillar 2 Visualizations: Pass Catcher & Rusher Efficiency
+
+```{r plot-pillar2}
+# Figure 3: Pass Catchers (Min. 12 Targets)
+wr_plot <- pillar2_receivers %>%
+  filter(targets >= 12) %>%
+  mutate(
+    tier = case_when(
+      total_epa >= 15 ~ "Elite Playmakers (+15 Total EPA)",
+      total_epa > 0 ~ "Positive Value Contributors",
+      TRUE ~ "Negative EPA Drain"
+    ),
+    label_name = paste0(wr_clean, " (", targets, " tgts)")
+  )
+
+ggplot(wr_plot, aes(x = reorder(label_name, total_epa), y = total_epa, fill = tier)) +
+  geom_col(width = 0.65) +
+  geom_hline(yintercept = 0, color = "gray30") +
+  geom_text(aes(label = sprintf("%+.2f EPA (%+.3f/tgt)", total_epa, epa_per_target),
+                hjust = ifelse(total_epa >= 0, -0.08, 1.08)),
+            size = 3.4, fontface = "bold") +
+  coord_flip() +
+  scale_fill_manual(values = c(
+    "Elite Playmakers (+15 Total EPA)" = syr_orange,
+    "Positive Value Contributors" = syr_navy,
+    "Negative EPA Drain" = "#DC2626"
+  )) +
+  scale_y_continuous(limits = c(-42, 55)) +
+  labs(
+    title = "Syracuse 2026 Pass Catchers: Total EPA & Efficiency per Target (Min. 12 Targets)",
+    x = NULL, y = "Total Expected Points Added (Total EPA)", fill = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+## 4. Pillar 3 & 4 Visualizations: Down Efficiency, Middle 8 & Red Zone
+
+```{r plot-pillar3-4}
+# Figure 5: Efficiency & Success Rate by Down
+down_summary <- syr_pbp %>%
+  filter(pos_team == "Syracuse", rush == 1 | pass == 1, down %in% 1:4) %>%
+  mutate(play_type_clean = ifelse(pass == 1, "Pass", "Rush")) %>%
+  group_by(down, play_type_clean) %>%
+  summarise(
+    plays = n(),
+    epa_play = mean(EPA, na.rm = TRUE),
+    sr = mean(success, na.rm = TRUE) * 100,
+    .groups = "drop"
+  )
+
+ggplot(down_summary, aes(x = factor(paste0(down, " Down")), y = sr, fill = play_type_clean)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.62) +
+  geom_text(aes(label = sprintf("%.1f%%", sr)),
+            position = position_dodge(width = 0.7), vjust = -0.4, fontface = "bold", size = 3.5) +
+  scale_fill_manual(values = c("Pass" = syr_navy, "Rush" = syr_orange)) +
+  scale_y_continuous(limits = c(0, 92)) +
+  labs(
+    title = "Syracuse 2026 Chain-Moving Consistency: Success Rate by Down",
+    x = NULL, y = "Success Rate (%)", fill = "Play Type"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+
+# Figure 7: Offensive Total EPA by Scoring Zone
+rz_plot <- pillar4_redzone %>%
+  filter(unit == "Offense") %>%
+  group_by(field_zone, play_type_clean) %>%
+  summarise(total_epa = sum(total_epa, na.rm = TRUE), .groups = "drop") %>%
+  mutate(field_zone = factor(field_zone, levels = c(
+    "Fringe / Scoring Opp (21-40)", "High Red Zone (11-20)", "Low Red Zone (6-10)", "Goal-to-Go (1-5)"
+  )))
+
+ggplot(rz_plot, aes(x = field_zone, y = total_epa, fill = play_type_clean)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.62) +
+  geom_hline(yintercept = 0, color = "gray30") +
+  geom_text(aes(label = sprintf("%+.1f", total_epa),
+                vjust = ifelse(total_epa >= 0, -0.4, 1.3)),
+            position = position_dodge(width = 0.7), fontface = "bold", size = 3.5) +
+  scale_fill_manual(values = c("Pass" = syr_navy, "Rush" = syr_orange)) +
+  scale_y_continuous(limits = c(-34, 18)) +
+  labs(
+    title = "Syracuse 2026 Scoring Zone Efficiency: Red Zone Passing Collapse vs. Ground Reliability",
+    x = NULL, y = "Total Expected Points Added (Total EPA)", fill = "Play Type"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top")
+```
+
+## 5. Pillar 5 & 6 Visualizations: Defense & Hidden Yardage
+
+```{r plot-pillar5-6}
+# Figure 9: Defensive EPA Allowed (Pass vs. Rush)
+def_plot <- syr_pbp %>%
+  filter(pos_team != "Syracuse", rush == 1 | pass == 1) %>%
+  mutate(play_type_clean = ifelse(pass == 1, "Pass Defense", "Rush Defense")) %>%
+  group_by(play_type_clean) %>%
+  summarise(total_epa = sum(EPA, na.rm = TRUE), .groups = "drop") %>%
+  bind_rows(tibble(play_type_clean = "Combined Defense", total_epa = sum(.$total_epa)))
+
+ggplot(def_plot, aes(x = factor(play_type_clean, levels = c("Pass Defense", "Rush Defense", "Combined Defense")),
+                     y = total_epa, fill = play_type_clean)) +
+  geom_col(width = 0.55) +
+  geom_hline(yintercept = 0, color = "gray30") +
+  geom_text(aes(label = sprintf("%+.2f EPA", total_epa),
+                vjust = ifelse(total_epa >= 0, -0.4, 1.3)),
+            fontface = "bold", size = 4) +
+  scale_fill_manual(values = c("Pass Defense" = "#0D9488", "Rush Defense" = "#DC2626", "Combined Defense" = syr_navy)) +
+  scale_y_continuous(limits = c(-20, 65)) +
+  labs(
+    title = "Syracuse 2026 Defense: Air-Tight Against the Pass (-9.15 EPA), Gashed on the Ground (+52.93 EPA)",
+    x = NULL, y = "Opponent Total EPA Allowed (Negative = Defense Won)", fill = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none")
+```
